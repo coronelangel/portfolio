@@ -10,7 +10,7 @@ Personal architecture portfolio and independent advisory website. The site is a 
 - `assets/contact.js` — public form link configuration; no credential or private data should be stored here.
 - `publications/ac-002/` — approved publication page and original PDF editions.
 - `es/` — Spanish version of every page. Any content change must be made in both languages.
-- `404.html`, `sitemap.xml`, `robots.txt` — served from the root of https://coronelangel.com (the 404 uses absolute paths).
+- `404.html`, `sitemap.xml`, `robots.txt` — served from the root of https://www.coronelangel.com (the 404 uses absolute paths).
 
 To preview locally, run `python3 -m http.server 8000` from the repo root. Deploy the main branch to GitHub Pages using the repository root. Verify all routes after deployment.
 
