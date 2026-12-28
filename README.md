@@ -15,3 +15,7 @@ Personal architecture portfolio and independent advisory website. The site is a 
 To preview locally, run `python3 -m http.server 8000` from the repo root. Deploy the main branch to GitHub Pages using the repository root. Verify all routes after deployment.
 
 Publication and portfolio content © 2026 Angel Coronel. Inter font provided under the SIL Open Font License (see `assets/Inter-OFL.txt`).
+
+## Quality checks
+
+See [QA checklist](qa/README.md). The `Portfolio compatibility` workflow runs independently of GitHub Pages. After changing CSS or JS, run `node qa/version-assets.mjs` and commit the updated HTML references with the assets.
