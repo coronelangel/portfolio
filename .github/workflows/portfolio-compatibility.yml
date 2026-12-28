@@ -1,0 +1,58 @@
+name: Portfolio compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compatibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browsers:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: chrome, os: ubuntu-latest }
+          - { target: edge, os: ubuntu-latest }
+          - { target: firefox, os: ubuntu-latest, browser: firefox }
+          - { target: android-mobile, os: ubuntu-latest, browser: chromium }
+          - { target: webkit, os: macos-latest, browser: webkit }
+          - { target: ios-mobile, os: macos-latest, browser: webkit }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check asset versions and routes
+        run: |
+          node qa/version-assets.mjs --check
+          node qa/compatibility.mjs --static
+      - name: Install Playwright
+        run: npm install --prefix qa --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+      # Chrome and Edge are preinstalled on the Ubuntu runner.
+      - name: Install browser
+        if: matrix.browser
+        run: node qa/node_modules/playwright/cli.js install --with-deps ${{ matrix.browser }}
+      - name: Run browser checks
+        run: node qa/compatibility.mjs ${{ matrix.target }}
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-${{ matrix.target }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
