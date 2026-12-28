@@ -68,6 +68,8 @@ try {
     let page;
     try {
       const context=await browser.newContext({...cfg.context,acceptDownloads:true});
+      // Test runs must not be counted as visits.
+      await context.route('https://static.cloudflareinsights.com/**',r=>r.abort());
       page=await context.newPage();
       const errors=[];
       page.on('pageerror',e=>errors.push('Uncaught JS: '+e.message));

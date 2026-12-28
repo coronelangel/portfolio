@@ -19,3 +19,7 @@ Publication and portfolio content © 2026 Angel Coronel. Inter font provided und
 ## Quality checks
 
 See [QA checklist](qa/README.md). The `Portfolio compatibility` workflow runs independently of GitHub Pages. After changing CSS or JS, run `node qa/version-assets.mjs` and commit the updated HTML references with the assets.
+
+## Analytics
+
+Cloudflare Web Analytics (cookieless). The snippet is at the end of every HTML page, including `404.html`; add it to any new page. The token is public by design.
