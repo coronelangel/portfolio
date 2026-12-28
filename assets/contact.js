@@ -2,7 +2,12 @@
 // No secrets or private contact details belong here.
 const TALLY_FORM_URL = "";
 (() => {
-  const names = Object.freeze({
+  const es = document.documentElement.lang === "es";
+  const names = Object.freeze(es ? {
+    "cloud-platform": "Revisión de arquitectura cloud y de plataforma",
+    "delivery-governance": "Evaluación de modernización CI/CD",
+    "ai-security": "Revisión de preparación para producción de IA y agentes"
+  } : {
     "cloud-platform": "Cloud & Platform Architecture Review",
     "delivery-governance": "CI/CD Modernization Assessment",
     "ai-security": "AI & Agentic Production Readiness Review"
@@ -11,7 +16,7 @@ const TALLY_FORM_URL = "";
   if (Object.hasOwn(names, selected)) {
     const target = document.getElementById("selected-service");
     const p = document.createElement("p");
-    p.textContent = "Selected engagement: " + names[selected];
+    p.textContent = (es ? "Servicio seleccionado: " : "Selected engagement: ") + names[selected];
     target.appendChild(p);
     target.hidden = false;
   }

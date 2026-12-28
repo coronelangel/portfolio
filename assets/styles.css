@@ -52,3 +52,8 @@
 [hidden]{display:none!important}
 @media(max-width:900px){.engagement{gap:32px}.advisory-cta,.publication-advisory{align-items:flex-start;flex-direction:column}.contact-layout{gap:30px}}
 @media(max-width:650px){.offer-grid,.engagement,.steps,.contact-layout{grid-template-columns:1fr}.offer-card,.offer-card+.offer-card{padding:22px 0;border-left:0}.offer-card+.offer-card{border-top:1px solid var(--line)}.offer-card h3{font-size:27px}.offer-card .txtlink{padding-top:5px}.page-intro{padding:10px 0 26px;margin-bottom:28px}.engagement{gap:24px;padding:26px 0}.advisory-cta,.publication-advisory{padding:20px}.advisory-cta .btn,.publication-advisory .btn{width:100%}.about-contact{margin-left:0;display:flex}.contact-layout{gap:22px;margin-bottom:40px}.steps{gap:9px}.header-inner .nav{column-gap:16px;row-gap:8px}.tally-frame{height:980px}}
+
+/* Language switcher */
+.nav .lang{border:1px solid var(--line);padding:3px 9px;font-weight:700;font-size:11px}
+.nav .lang:hover{border-color:var(--accent);text-decoration:none}
+@media(min-width:651px) and (max-width:900px){.nav{gap:12px}.brand{font-size:17px}}
