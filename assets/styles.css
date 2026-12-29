@@ -60,3 +60,4 @@
 
 /* Long headline words must fit on 320px screens. */
 @media(max-width:360px){.page-intro h1{font-size:12vw}}
+.credential-grid{grid-template-columns:repeat(4,1fr)}@media(max-width:900px){.credential-grid{grid-template-columns:1fr 1fr}}@media(max-width:650px){.credential-grid{grid-template-columns:1fr}.credential-grid .discipline+.discipline{border-left:0;padding-left:0}}
