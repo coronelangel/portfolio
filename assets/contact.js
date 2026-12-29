@@ -30,6 +30,10 @@ const TALLY_FORM_URLS = Object.freeze({
     if (url.origin !== "https://tally.so" || !/^\/r\/[A-Za-z0-9]+\/?$/.test(url.pathname) || url.username || url.password) return;
     url.search = ""; url.hash = "";
     document.getElementById("tally-link").href = url.href;
+    // The embedded view of the same form; the link above stays as a fallback.
+    const embed = new URL(url.pathname.replace("/r/", "/embed/"), url.origin);
+    embed.search = "alignLeft=1&hideTitle=1";
+    document.getElementById("tally-frame").src = embed.href;
     document.getElementById("tally-contact").hidden = false;
     document.querySelector("#linkedin-contact .btn").classList.remove("primary");
     // LinkedIn remains as an alternative contact channel.

@@ -70,6 +70,8 @@ try {
       const context=await browser.newContext({...cfg.context,acceptDownloads:true});
       // Test runs must not be counted as visits.
       await context.route('https://static.cloudflareinsights.com/**',r=>r.abort());
+      // No dependency on, or traffic to, the form provider during tests.
+      await context.route('https://tally.so/**',r=>r.abort());
       page=await context.newPage();
       const errors=[];
       page.on('pageerror',e=>errors.push('Uncaught JS: '+e.message));
@@ -121,10 +123,14 @@ try {
         assert.match(await page.locator('#selected-service').innerText(),label);
         assert(await page.locator('#linkedin-contact a').isVisible(),'Real LinkedIn fallback missing.');
         tally=await page.locator('#tally-contact').isVisible();
-        if(tally) assert.match(await page.locator('#tally-link').getAttribute('href'),/^https:\/\/tally\.so\/r\/[A-Za-z0-9]+\/?$/);
+        if(tally) {
+          const href=await page.locator('#tally-link').getAttribute('href');
+          assert.match(href,/^https:\/\/tally\.so\/r\/[A-Za-z0-9]+\/?$/);
+          assert((await page.locator('#tally-frame').getAttribute('src')).startsWith(href.replace('/r/','/embed/')),'Embedded form does not match its link');
+        }
       }
       assert.deepEqual(errors,[],'Browser errors: '+errors.join('\n'));
-      console.log('PASS service navigation, contact state and LinkedIn fallback; Tally '+(tally?'configured (link only)':'not configured'));
+      console.log('PASS service navigation, contact state and LinkedIn fallback; Tally '+(tally?'embedded (not loaded)':'not configured'));
     } catch(error) {
       if(page) await page.screenshot({path:resolve(report,variant+'-failure.png'),fullPage:true}).catch(()=>{});
       throw error;
