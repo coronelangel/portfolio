@@ -1,6 +1,9 @@
-// Public configuration: replace the empty string with the published Tally link (https://tally.so/r/FORM_ID).
-// No secrets or private contact details belong here.
-const TALLY_FORM_URL = "";
+// Public configuration: one published Tally link (https://tally.so/r/FORM_ID) per language.
+// An empty string keeps LinkedIn as the only channel. No secrets or private contact details belong here.
+const TALLY_FORM_URLS = Object.freeze({
+  en: "https://tally.so/r/EqL1dr",
+  es: "https://tally.so/r/5XLkBN"
+});
 (() => {
   const es = document.documentElement.lang === "es";
   const names = Object.freeze(es ? {
@@ -20,9 +23,10 @@ const TALLY_FORM_URL = "";
     target.appendChild(p);
     target.hidden = false;
   }
-  if (!TALLY_FORM_URL) return;
+  const formUrl = TALLY_FORM_URLS[es ? "es" : "en"];
+  if (!formUrl) return;
   try {
-    const url = new URL(TALLY_FORM_URL);
+    const url = new URL(formUrl);
     if (url.origin !== "https://tally.so" || !/^\/r\/[A-Za-z0-9]+\/?$/.test(url.pathname) || url.username || url.password) return;
     url.search = ""; url.hash = "";
     document.getElementById("tally-link").href = url.href;
