@@ -1,9 +1,5 @@
-// Public configuration: one published Tally link (https://tally.so/r/FORM_ID) per language.
-// An empty string keeps LinkedIn as the only channel. No secrets or private contact details belong here.
-const TALLY_FORM_URLS = Object.freeze({
-  en: "https://tally.so/r/EqL1dr",
-  es: "https://tally.so/r/5XLkBN"
-});
+// The form posts to Web3Forms. Its access key is public by design and lives in the HTML.
+// Without JavaScript the form still submits through its action attribute.
 (() => {
   const es = document.documentElement.lang === "es";
   const names = Object.freeze(es ? {
@@ -15,6 +11,19 @@ const TALLY_FORM_URLS = Object.freeze({
     "delivery-governance": "CI/CD Modernization Assessment",
     "ai-security": "AI & Agentic Production Readiness Review"
   });
+  const types = Object.freeze({ "cloud-platform": "Cloud", "delivery-governance": "CI/CD", "ai-security": "AI" });
+  const text = es ? {
+    sending: "Enviando…",
+    sent: "¡Gracias! Recibí tu consulta y te respondo por email.",
+    failed: "No se pudo enviar. Probá de nuevo o escribime por LinkedIn."
+  } : {
+    sending: "Sending…",
+    sent: "Thank you. Your inquiry was sent and I will reply by email.",
+    failed: "The message could not be sent. Please try again or contact me on LinkedIn."
+  };
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+
   const selected = new URLSearchParams(location.search).get("service");
   if (Object.hasOwn(names, selected)) {
     const target = document.getElementById("selected-service");
@@ -22,20 +31,30 @@ const TALLY_FORM_URLS = Object.freeze({
     p.textContent = (es ? "Servicio seleccionado: " : "Selected engagement: ") + names[selected];
     target.appendChild(p);
     target.hidden = false;
+    form.elements.inquiry_type.value = types[selected];
   }
-  const formUrl = TALLY_FORM_URLS[es ? "es" : "en"];
-  if (!formUrl) return;
-  try {
-    const url = new URL(formUrl);
-    if (url.origin !== "https://tally.so" || !/^\/r\/[A-Za-z0-9]+\/?$/.test(url.pathname) || url.username || url.password) return;
-    url.search = ""; url.hash = "";
-    document.getElementById("tally-link").href = url.href;
-    // The embedded view of the same form; the link above stays as a fallback.
-    const embed = new URL(url.pathname.replace("/r/", "/embed/"), url.origin);
-    embed.search = "alignLeft=1&hideTitle=1";
-    document.getElementById("tally-frame").src = embed.href;
-    document.getElementById("tally-contact").hidden = false;
-    document.querySelector("#linkedin-contact .btn").classList.remove("primary");
-    // LinkedIn remains as an alternative contact channel.
-  } catch (_) { /* Keep the real LinkedIn fallback if configuration is invalid. */ }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = form.querySelector("button[type=submit]");
+    const data = new FormData(form);
+    if (Object.hasOwn(names, selected)) data.set("service", names[selected]);
+    button.disabled = true;
+    status.className = "form-status";
+    status.textContent = text.sending;
+    try {
+      const response = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: data });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error("rejected");
+      form.reset();
+      status.classList.add("ok");
+      status.textContent = text.sent;
+    } catch (_) {
+      // The typed message stays in the form so it can be sent again.
+      status.classList.add("error");
+      status.textContent = text.failed;
+    } finally {
+      button.disabled = false;
+    }
+  });
 })();

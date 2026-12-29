@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contacto | Angel Coronel</title><meta name="description" content="Consultas sobre asesoría de arquitectura independiente."><meta name="theme-color" content="#faf7f3">
-<link rel="stylesheet" href="../../assets/styles.css?v=34a9473a6248"><script defer src="../../assets/contact.js?v=4d1e4ceb88c1"></script><link rel="canonical" href="https://www.coronelangel.com/es/contact/">
+<link rel="stylesheet" href="../../assets/styles.css?v=2386b2a7b406"><script defer src="../../assets/contact.js?v=27050c290d6d"></script><link rel="canonical" href="https://www.coronelangel.com/es/contact/">
 <link rel="alternate" hreflang="en" href="https://www.coronelangel.com/contact/">
 <link rel="alternate" hreflang="es" href="https://www.coronelangel.com/es/contact/">
 <link rel="alternate" hreflang="x-default" href="https://www.coronelangel.com/contact/">
@@ -25,8 +25,17 @@
 <section class="page-intro"><p class="eyebrow">Contacto</p><h1>Conversemos sobre tu desafío de arquitectura.</h1><p class="lede">Contame qué decisión enfrenta tu equipo y qué necesitás aclarar. Podemos definir un alcance acotado antes de comprometernos.</p></section>
 <div class="contact-layout"><section><h2>Qué incluir</h2><p>Compartí un resumen breve, sin información confidencial, de tus objetivos y restricciones.</p><ul class="contact-list"><li>Organización y tu rol.</li><li>Área de interés: cloud, gobierno de entregas o seguridad de IA.</li><li>La decisión o el desafío de arquitectura.</li><li>Plazo objetivo.</li></ul><p>No incluyas contraseñas, credenciales, datos de clientes, código fuente confidencial ni detalles sensibles de infraestructura en la primera consulta.</p></section><section class="contact-panel" aria-labelledby="contact-heading"><h2 id="contact-heading">Consulta de arquitectura</h2>
 <div id="selected-service" hidden></div>
-<div id="tally-contact" hidden><iframe class="tally-frame" id="tally-frame" title="Formulario de contacto"></iframe><p class="small">El formulario está alojado en Tally. La información enviada se usa para responder tu consulta y evaluar un posible trabajo. No te suscribe automáticamente a ningún newsletter. <a href="https://tally.so/help/privacy-policy" class="txtlink">Información de privacidad de Tally ↗</a></p><p class="small"><a href="https://tally.so/" class="txtlink" id="tally-link">Abrir el formulario en otra pestaña ↗</a></p></div>
-<div id="linkedin-contact"><p>Escribime por LinkedIn para empezar a conversar sobre un posible trabajo.</p><a class="btn primary" href="https://www.linkedin.com/in/coronelangel/">Contactar por LinkedIn <span aria-hidden="true">↗</span></a></div>
+<form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="2e19fb02-fb51-45e0-8657-c3ce4d7a8724"><input type="hidden" name="subject" value="Consulta desde el sitio"><input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="form-row"><label>Nombre<input type="text" name="name" autocomplete="name" maxlength="100" required></label><label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required></label></div>
+<label>Tipo de consulta<select name="inquiry_type" required><option value="">Elegí una opción</option><option value="Cloud">Cloud</option><option value="CI/CD">CI/CD</option><option value="AI">IA</option><option value="Job opportunity">Oportunidad laboral</option><option value="Other">Otra</option></select></label>
+<label>Mensaje<textarea name="message" rows="6" maxlength="4000" required></textarea></label>
+<p class="small">No incluyas contraseñas ni información confidencial.</p>
+<button class="btn primary" type="submit">Enviar <span aria-hidden="true">→</span></button>
+<p class="form-status" id="form-status" role="status"></p>
+</form>
+<p class="small">El formulario se procesa con Web3Forms y llega por email. Tu información se usa para responder la consulta y evaluar un posible trabajo. No te suscribe a ningún newsletter. <a href="https://web3forms.com/privacy" class="txtlink">Política de privacidad de Web3Forms ↗</a></p>
+<div id="linkedin-contact"><p>Escribime por LinkedIn para empezar a conversar sobre un posible trabajo.</p><a class="btn" href="https://www.linkedin.com/in/coronelangel/">Contactar por LinkedIn <span aria-hidden="true">↗</span></a></div>
 <p class="small">Honorarios, alcance y plazos se acuerdan en una propuesta privada aparte. Una consulta no implica contratación.</p></section></div>
 </main><footer class="wrap footer"><span>© 2026 Angel Coronel</span><a href="../">Portfolio de arquitectura</a></footer><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bdfe6374b6dd4b79a9d4b168161bc089"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

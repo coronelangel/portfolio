@@ -13,9 +13,9 @@ The workflow `.github/workflows/portfolio-compatibility.yml` runs on main pushes
 | Android mobile | Pixel 7 emulation on Chromium | Viewport, touch and user-agent emulation |
 | iOS mobile | iPhone 13 emulation on WebKit / macOS | Viewport and engine emulation, not a physical iPhone |
 
-Each browser loads the eight routes (English and `/es/`) from the domain root, verifies the page language and language switcher, the absence of horizontal overflow at 320px, local Inter fonts, stylesheet versions, horizontal overflow, image loading, navigation and PDF URLs, and captures screenshots. Consultation buttons and honest LinkedIn fallback are checked, and the embedded Tally form is validated against its link; requests to Tally are blocked, so nothing is loaded or submitted.
+Each browser loads the eight routes (English and `/es/`) from the domain root, verifies the page language and language switcher, the absence of horizontal overflow at 320px, local Inter fonts, stylesheet versions, horizontal overflow, image loading, navigation and PDF URLs, and captures screenshots. Consultation buttons and honest LinkedIn fallback are checked, and the contact form is exercised for success and failure against a faked Web3Forms endpoint, so nothing is ever sent.
 
-A green result does not certify pixel-perfect design, actual Safari/Firefox branded builds, or physical device functionality. Review the six screenshot artifacts (one per browser target) after each change. Check a real Safari on macOS and iPhone, Firefox stable on a real device, and Android Chrome before final release. Use normal zoom, hard reload and representative display widths. Confirm readable headings, stable layout, buttons and PDF downloads; do a controlled Tally test only after the form is created.
+A green result does not certify pixel-perfect design, actual Safari/Firefox branded builds, or physical device functionality. Review the six screenshot artifacts (one per browser target) after each change. Check a real Safari on macOS and iPhone, Firefox stable on a real device, and Android Chrome before final release. Use normal zoom, hard reload and representative display widths. Confirm readable headings, stable layout, buttons and PDF downloads; send one controlled test inquiry from the live site.
 
 ## Asset cache versioning
 
