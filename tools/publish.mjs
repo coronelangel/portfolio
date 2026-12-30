@@ -76,6 +76,7 @@ for (const lang of ['en', 'es']) {
   const files = lang === 'en' ? '' : `../../../${dir}/`;
   const switcher = lang === 'en' ? `../../es/${dir}/` : `../../../${dir}/`;
   const title = esc(`${id} — ${t.titulo} | Angel Coronel`), description = esc(t.descripcion);
+  const label = esc(t.etiqueta || t.label || c.eyebrow);
   const date = new Intl.DateTimeFormat(c.months, {month: 'long', year: 'numeric'}).format(new Date());
   const image = cover ? `<div class="cover"><img src="${files}${cover}" alt="${c.coverAlt} ${esc(t.titulo)}"></div>` : '';
   writeFileSync(resolve(root, c.prefix + dir, 'index.html'), `<!doctype html>
@@ -105,7 +106,7 @@ for (const lang of ['en', 'es']) {
 </head>
 <body><a class="skip" href="#main">${c.skip}</a><header class="header"><div class="wrap header-inner"><a class="brand" href="${c.up}" aria-label="${c.home}"><span class="mark" aria-hidden="true">AC</span>Angel Coronel</a><nav class="nav" aria-label="${c.nav}"><a href="${c.up}#publications">${c.links[0]}</a><a href="${c.up}advisory/">${c.links[1]}</a><a href="${c.up}#expertise">${c.links[2]}</a><a href="${c.up}#about">${c.links[3]}</a><a href="${c.up}contact/" class="nav-contact">${c.links[4]}</a><a class="lang" href="${switcher}" hreflang="${c.other}" lang="${c.other}" aria-label="${c.otherAria}">${c.otherLabel}</a></nav></div></header>
 <main id="main" class="wrap detail"><a class="back" href="${c.up}#publications">${c.back}</a>
-<article><div class="detail-head"><div><p class="eyebrow">${id} / ${c.eyebrow}</p><h1>${esc(t.titulo)}</h1><p class="lede">${description}</p><div class="meta"><span>Angel Coronel</span><span>${date}</span><span>PDF · ${size} MB</span></div><div class="actions"><a class="btn primary" href="${files}${pdfName}" download>${esc(t.boton)} <span aria-hidden="true">↓</span></a></div></div>${image}</div></article></main>
+<article><div class="detail-head"><div><p class="eyebrow">${id} / ${label}</p><h1>${esc(t.titulo)}</h1><p class="lede">${description}</p><div class="meta"><span>Angel Coronel</span><span>${date}</span><span>PDF · ${size} MB</span></div><div class="actions"><a class="btn primary" href="${files}${pdfName}" download>${esc(t.boton)} <span aria-hidden="true">↓</span></a></div></div>${image}</div></article></main>
 <footer class="wrap footer"><span>© ${new Date().getFullYear()} Angel Coronel</span><a href="${c.up}">${c.footer}</a></footer>
 ${analytics}
 </body></html>
@@ -115,7 +116,7 @@ ${analytics}
   const homePath = c.prefix + 'index.html';
   const fromHome = lang === 'en' ? '' : '../';
   const art = cover ? `<img src="${fromHome}${dir}/${cover}" alt="${c.coverAlt} ${esc(t.titulo)}" loading="lazy">` : `<span class="eyebrow">${id}</span>`;
-  const card = `<article class="feature" style="margin-bottom:24px"><div class="feature-art"><a href="${dir}/" aria-label="${c.more}: ${id}">${art}</a></div>\n<div class="feature-copy"><p class="eyebrow">${id} / ${c.eyebrow}</p><h3>${esc(t.titulo)}</h3><p>${description}</p><a class="txtlink" href="${dir}/">${c.more} <span aria-hidden="true">→</span></a></div></article>\n`;
+  const card = `<article class="feature" style="margin-bottom:24px"><div class="feature-art"><a href="${dir}/" aria-label="${c.more}: ${id}">${art}</a></div>\n<div class="feature-copy"><p class="eyebrow">${id} / ${label}</p><h3>${esc(t.titulo)}</h3><p>${description}</p><a class="txtlink" href="${dir}/">${c.more} <span aria-hidden="true">→</span></a></div></article>\n`;
   const home = read(homePath), at = home.indexOf(MARK);
   writeFileSync(resolve(root, homePath), home.slice(0, at) + card + home.slice(at));
 }
