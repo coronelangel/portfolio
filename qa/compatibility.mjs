@@ -2,19 +2,18 @@
 // domain root, as on https://www.coronelangel.com, including its custom 404.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {createReadStream, existsSync, statSync, mkdirSync, readFileSync} from 'node:fs';
+import {createReadStream, existsSync, statSync, mkdirSync, readdirSync} from 'node:fs';
 import {dirname, extname, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.pdf':'application/pdf','.svg':'image/svg+xml'};
-const pages = ['', 'advisory/', 'contact/', 'publications/ac-002/'];
+// Publications are discovered from disk, so new ones are tested automatically.
+const publications = readdirSync(resolve(root,'publications'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name).sort();
+const pages = ['', 'advisory/', 'contact/', ...publications.map(p => 'publications/' + p + '/')];
 const routes = [...pages, ...pages.map(p => 'es/' + p)];
-const pdfs = [
-  'AC-002_Enterprise_CICD_Modernization_Portfolio_Edition_v2_3_3.pdf',
-  'AC-002_Enterprise_CICD_Modernization_LinkedIn_Social_Edition_v1_0.pdf'
-];
+const pdfs = publications.flatMap(p => readdirSync(resolve(root,'publications',p)).filter(f => f.endsWith('.pdf')).map(f => p + '/' + f));
 const report = resolve(root, 'test-results');
 mkdirSync(report, {recursive:true});
 const server = createServer((req,res) => {
@@ -42,7 +41,7 @@ try {
     assert.match(response.headers.get('content-type'),/text\/html/);
   }
   for (const pdf of pdfs) {
-    const response=await fetch(site+'publications/ac-002/'+pdf);
+    const response=await fetch(site+'publications/'+pdf);
     assert.equal(response.status,200,'Missing PDF: '+pdf);
     assert.match(response.headers.get('content-type'),/application\/pdf/);
     const data=Buffer.from(await response.arrayBuffer());

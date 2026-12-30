@@ -1,0 +1,14 @@
+# Datos de una publicación. Uso:  node tools/publish.mjs tools/ac-003.txt
+ID: AC-003
+# Arrastrá el PDF después de los dos puntos:
+PDF: publications/ac-003/AC-003.pdf
+
+[en]
+Título: AWS Networking: Networking is a path.
+Descripción: A free study atlas: 12 plates on routing, egress, segmentation and private connectivity.
+Botón: Download the atlas (PDF)
+
+[es]
+Título: Redes en AWS: la red es un camino.
+Descripción: Un atlas de estudio gratuito: 12 láminas sobre enrutamiento, tráfico de salida, segmentación y conectividad privada.
+Botón: Descargar el atlas (PDF)
