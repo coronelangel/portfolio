@@ -6,7 +6,7 @@ Personal architecture portfolio and independent advisory website. The site is a 
 
 - `index.html` — home, selected work, architecture disciplines and advisory offers.
 - `advisory/index.html` — bounded engagement descriptions, deliverables and exclusions.
-- `contact/index.html` — architecture inquiry with LinkedIn fallback and embedded Tally form (one per language, set in `assets/contact.js`).
+- `contact/index.html` — architecture inquiry with LinkedIn fallback and native inquiry form delivered through Web3Forms (public access key in the HTML).
 - `assets/contact.js` — public form link configuration; no credential or private data should be stored here.
 - `publications/ac-002/` — approved publication page and original PDF editions.
 - `es/` — Spanish version of every page. Any content change must be made in both languages.

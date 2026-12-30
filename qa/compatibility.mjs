@@ -70,8 +70,9 @@ try {
       const context=await browser.newContext({...cfg.context,acceptDownloads:true});
       // Test runs must not be counted as visits.
       await context.route('https://static.cloudflareinsights.com/**',r=>r.abort());
-      // No dependency on, or traffic to, the form provider during tests.
-      await context.route('https://tally.so/**',r=>r.abort());
+      // The form provider is always faked: tests never send real messages.
+      let formOk=true; const sent=[];
+      await context.route('https://api.web3forms.com/**',r=>{sent.push(r.request().postData()??'');return r.fulfill({status:formOk?200:500,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({success:formOk})});});
       page=await context.newPage();
       const errors=[];
       page.on('pageerror',e=>errors.push('Uncaught JS: '+e.message));
@@ -115,22 +116,34 @@ try {
         console.log('PASS '+variant+' '+route+' '+s.viewport+'px, CSS and fonts loaded.');
       }
       // Verify contact navigation and selected service; never submit real/external data.
-      let tally=false;
-      for (const [prefix,label] of [['',/CI\/CD Modernization Assessment/],['es/',/Evaluación de modernización CI\/CD/]]) {
+      for (const [prefix,label,done] of [['',/CI\/CD Modernization Assessment/,/Thank you/],['es/',/Evaluación de modernización CI\/CD/,/Gracias/]]) {
         await page.goto(site+prefix+'advisory/');
         await page.locator('a[href="../contact/?service=delivery-governance"]').click();
         await page.waitForURL('**/'+prefix+'contact/?service=delivery-governance');
         assert.match(await page.locator('#selected-service').innerText(),label);
         assert(await page.locator('#linkedin-contact a').isVisible(),'Real LinkedIn fallback missing.');
-        tally=await page.locator('#tally-contact').isVisible();
-        if(tally) {
-          const href=await page.locator('#tally-link').getAttribute('href');
-          assert.match(href,/^https:\/\/tally\.so\/r\/[A-Za-z0-9]+\/?$/);
-          assert((await page.locator('#tally-frame').getAttribute('src')).startsWith(href.replace('/r/','/embed/')),'Embedded form does not match its link');
-        }
+        assert.equal(await page.locator('select[name=inquiry_type]').inputValue(),'CI/CD','Service not preselected');
+        await page.locator('input[name=name]').fill('QA');
+        await page.locator('input[name=email]').fill('qa@example.com');
+        await page.locator('textarea[name=message]').fill('Automated check');
+        const before=sent.length;
+        await page.locator('#contact-form button').click();
+        await page.locator('#form-status.ok').waitFor();
+        assert.match(await page.locator('#form-status').innerText(),done);
+        assert.equal(sent.length,before+1,'Expected exactly one submission');
+        assert(sent.at(-1).includes('qa@example.com'),'Field missing from submission');
       }
+      // A rejected submission keeps the text and shows the fallback message.
       assert.deepEqual(errors,[],'Browser errors: '+errors.join('\n'));
-      console.log('PASS service navigation, contact state and LinkedIn fallback; Tally '+(tally?'embedded (not loaded)':'not configured'));
+      formOk=false;
+      await page.locator('input[name=name]').fill('QA');
+      await page.locator('input[name=email]').fill('qa@example.com');
+      await page.locator('select[name=inquiry_type]').selectOption('Other');
+      await page.locator('textarea[name=message]').fill('Kept text');
+      await page.locator('#contact-form button').click();
+      await page.locator('#form-status.error').waitFor();
+      assert.equal(await page.locator('textarea[name=message]').inputValue(),'Kept text');
+      console.log('PASS service navigation, contact form success and failure, LinkedIn fallback.');
     } catch(error) {
       if(page) await page.screenshot({path:resolve(report,variant+'-failure.png'),fullPage:true}).catch(()=>{});
       throw error;
