@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url);
 const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.pdf':'application/pdf','.svg':'image/svg+xml'};
 // Publications are discovered from disk, so new ones are tested automatically.
 const publications = readdirSync(resolve(root,'publications'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name).sort();
-const pages = ['', 'advisory/', 'contact/', ...publications.map(p => 'publications/' + p + '/')];
+const pages = ['', 'advisory/', 'contact/', 'privacy/', ...publications.map(p => 'publications/' + p + '/')];
 const routes = [...pages, ...pages.map(p => 'es/' + p)];
 const pdfs = publications.flatMap(p => readdirSync(resolve(root,'publications',p)).filter(f => f.endsWith('.pdf')).map(f => p + '/' + f));
 const report = resolve(root, 'test-results');
@@ -39,6 +39,7 @@ try {
     const response=await fetch(site+route);
     assert.equal(response.status,200,'Missing page: '+route);
     assert.match(response.headers.get('content-type'),/text\/html/);
+    assert.match(await response.text(),/http-equiv="Content-Security-Policy"/,'Missing CSP: '+route);
   }
   for (const pdf of pdfs) {
     const response=await fetch(site+'publications/'+pdf);
@@ -73,6 +74,9 @@ try {
       let formOk=true; const sent=[];
       await context.route('https://api.web3forms.com/**',r=>{sent.push(r.request().postData()??'');return r.fulfill({status:formOk?200:500,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({success:formOk})});});
       page=await context.newPage();
+      const violations=[];
+      await page.exposeFunction('reportViolation',v=>violations.push(v));
+      await page.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>window.reportViolation(e.violatedDirective+' '+e.blockedURI+' on '+location.pathname)));
       const errors=[];
       page.on('pageerror',e=>errors.push('Uncaught JS: '+e.message));
       page.on('response',r=>{const u=new URL(r.url());if(u.origin===origin&&r.status()>=400&&!u.pathname.endsWith('/favicon.ico'))errors.push('HTTP '+r.status()+' '+u.pathname);});
@@ -106,7 +110,13 @@ try {
         const other=await page.locator('.nav .lang').evaluate(a=>a.pathname);
         assert.equal(other,'/'+(es?route.slice(3):'es/'+route),'Wrong language switcher target: '+route);
         const name=route.replaceAll('/','-').replace(/-$/,'')||'home';
+        // Taking a screenshot injects a <style> in WebKit, which the CSP rightly blocks.
+        // Violations raised by the page itself are already recorded at this point.
+        await page.waitForTimeout(100);
+        const real=violations.length;
         await page.screenshot({path:resolve(report,variant+'-'+name+'.png'),fullPage:true});
+        await page.waitForTimeout(100);
+        violations.length=real;
         const size=page.viewportSize();
         await page.setViewportSize({width:320,height:800});
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
@@ -142,6 +152,7 @@ try {
       await page.locator('#contact-form button').click();
       await page.locator('#form-status.error').waitFor();
       assert.equal(await page.locator('textarea[name=message]').inputValue(),'Kept text');
+      assert.deepEqual(violations,[],'Content Security Policy violations: '+violations.join('\n'));
       console.log('PASS service navigation, contact form success and failure, LinkedIn fallback.');
     } catch(error) {
       if(page) await page.screenshot({path:resolve(report,variant+'-failure.png'),fullPage:true}).catch(()=>{});

@@ -11,6 +11,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.coronelangel.com';
 const fail = message => { console.error('ERROR: ' + message); process.exit(1); };
 const read = p => readFileSync(resolve(root, p), 'utf8');
+const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---- 1. Read and validate everything before writing anything ----
@@ -82,7 +83,7 @@ for (const lang of ['en', 'es']) {
   writeFileSync(resolve(root, c.prefix + dir, 'index.html'), `<!doctype html>
 <html lang="${lang}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">${CSP}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="#faf7f3"><link rel="stylesheet" href="${assets}styles.css?v=${cssVersion}">
@@ -107,7 +108,7 @@ for (const lang of ['en', 'es']) {
 <body><a class="skip" href="#main">${c.skip}</a><header class="header"><div class="wrap header-inner"><a class="brand" href="${c.up}" aria-label="${c.home}"><span class="mark" aria-hidden="true">AC</span>Angel Coronel</a><nav class="nav" aria-label="${c.nav}"><a href="${c.up}#publications">${c.links[0]}</a><a href="${c.up}advisory/">${c.links[1]}</a><a href="${c.up}#expertise">${c.links[2]}</a><a href="${c.up}#about">${c.links[3]}</a><a href="${c.up}contact/" class="nav-contact">${c.links[4]}</a><a class="lang" href="${switcher}" hreflang="${c.other}" lang="${c.other}" aria-label="${c.otherAria}">${c.otherLabel}</a></nav></div></header>
 <main id="main" class="wrap detail"><a class="back" href="${c.up}#publications">${c.back}</a>
 <article><div class="detail-head"><div><p class="eyebrow">${id} / ${label}</p><h1>${esc(t.titulo)}</h1><p class="lede">${description}</p><div class="meta"><span>Angel Coronel</span><span>${date}</span><span>PDF · ${size} MB</span></div><div class="actions"><a class="btn primary" href="${files}${pdfName}" download>${esc(t.boton)} <span aria-hidden="true">↓</span></a></div></div>${image}</div></article></main>
-<footer class="wrap footer"><span>© ${new Date().getFullYear()} Angel Coronel</span><a href="${c.up}">${c.footer}</a></footer>
+<footer class="wrap footer"><span>© ${new Date().getFullYear()} Angel Coronel</span><a href="${c.up}">${c.footer}</a><a href="/${c.prefix}privacy/">${lang === 'es' ? 'Privacidad' : 'Privacy'}</a></footer>
 ${analytics}
 </body></html>
 `);

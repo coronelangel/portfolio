@@ -23,3 +23,7 @@ See [QA checklist](qa/README.md). The `Portfolio compatibility` workflow runs in
 ## Analytics
 
 Cloudflare Web Analytics (cookieless). The snippet is at the end of every HTML page, including `404.html`; add it to any new page. The token is public by design.
+
+## Security and privacy
+
+Every page carries a Content Security Policy meta tag. A new third-party script or endpoint must be added to it (and to `tools/publish.mjs`), or the browser will block it. Update `/privacy/` and `/es/privacy/` when data handling changes.
