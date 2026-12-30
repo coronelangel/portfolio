@@ -110,7 +110,13 @@ try {
         const other=await page.locator('.nav .lang').evaluate(a=>a.pathname);
         assert.equal(other,'/'+(es?route.slice(3):'es/'+route),'Wrong language switcher target: '+route);
         const name=route.replaceAll('/','-').replace(/-$/,'')||'home';
+        // Taking a screenshot injects a <style> in WebKit, which the CSP rightly blocks.
+        // Violations raised by the page itself are already recorded at this point.
+        await page.waitForTimeout(100);
+        const real=violations.length;
         await page.screenshot({path:resolve(report,variant+'-'+name+'.png'),fullPage:true});
+        await page.waitForTimeout(100);
+        violations.length=real;
         const size=page.viewportSize();
         await page.setViewportSize({width:320,height:800});
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
