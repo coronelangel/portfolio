@@ -27,8 +27,8 @@ jobs:
           - { target: edge, os: ubuntu-latest }
           - { target: firefox, os: ubuntu-latest, browser: firefox }
           - { target: android-mobile, os: ubuntu-latest, browser: chromium }
-          - { target: webkit, os: macos-latest, browser: webkit }
-          - { target: ios-mobile, os: macos-latest, browser: webkit }
+          - { target: webkit, os: ubuntu-latest, browser: webkit }
+          - { target: ios-mobile, os: ubuntu-latest, browser: webkit }
     steps:
       - uses: actions/checkout@v7
         with:
