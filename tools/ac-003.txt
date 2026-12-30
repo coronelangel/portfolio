@@ -4,11 +4,13 @@ ID: AC-003
 PDF: publications/ac-003/AC-003.pdf
 
 [en]
+Etiqueta: AWS Networking
 Título: AWS Networking: Networking is a path.
 Descripción: A free study atlas: 12 plates on routing, egress, segmentation and private connectivity.
 Botón: Download the atlas (PDF)
 
 [es]
+Etiqueta: Redes en AWS
 Título: Redes en AWS: la red es un camino.
 Descripción: Un atlas de estudio gratuito: 12 láminas sobre enrutamiento, tráfico de salida, segmentación y conectividad privada.
 Botón: Descargar el atlas (PDF)
